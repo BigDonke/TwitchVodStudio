@@ -2,3 +2,4 @@
 # Built by vendor/ffmpeg/build.sh (CI builds its own)
 /vendor/ffmpeg/ffmpeg.exe
 /vendor/ffmpeg/ffmpeg.exe.zst
+/vendor/ffmpeg/ffmpeg-sources.txt

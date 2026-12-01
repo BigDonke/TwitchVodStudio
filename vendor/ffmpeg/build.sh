@@ -116,3 +116,13 @@ zstd -19 -f -q "$OUT_DIR/ffmpeg.exe" -o "$OUT_DIR/ffmpeg.exe.zst"
 
 ls -l "$OUT_DIR/ffmpeg.exe" "$OUT_DIR/ffmpeg.exe.zst"
 objdump -p "$OUT_DIR/ffmpeg.exe" | grep "DLL Name"
+
+# 5. What went into this ffmpeg.exe, published with each release so the GPL sources can be found.
+{
+  echo "ffmpeg $FFMPEG_VER, source: $FFMPEG_URL"
+  echo "x265 $X265_VER (8-bit), source: $X265_URL"
+  echo
+  echo "MSYS2 UCRT64 packages, sources at https://github.com/msys2/MINGW-packages"
+  pacman -Q mingw-w64-ucrt-x86_64-{gcc,crt,winpthreads,x264,svt-av1,libvpl,ffnvcodec-headers,amf-headers,zlib} 2>/dev/null || true
+} > "$OUT_DIR/ffmpeg-sources.txt"
+cat "$OUT_DIR/ffmpeg-sources.txt"
