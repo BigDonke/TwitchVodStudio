@@ -1,0 +1,63 @@
+name: Release
+
+# Push a tag like v0.1.0 to publish a release. Run by hand to only build the exe.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The minimal ffmpeg only changes with build.sh, so it is cached on its hash
+      - name: Restore ffmpeg
+        id: ffmpeg-cache
+        uses: actions/cache@v4
+        with:
+          path: vendor/ffmpeg/ffmpeg.exe.zst
+          key: ffmpeg-${{ hashFiles('vendor/ffmpeg/build.sh') }}
+
+      - name: Set up MSYS2
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+
+      - name: Build ffmpeg
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        shell: msys2 {0}
+        run: WORK="$(cygpath -u "$RUNNER_TEMP")/ffbuild" bash vendor/ffmpeg/build.sh
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Build
+        shell: bash
+        run: |
+          test -f vendor/ffmpeg/ffmpeg.exe.zst || { echo "ffmpeg.exe.zst is missing"; exit 1; }
+          cargo build --release -p twitch-vod-studio
+          mkdir dist
+          cp target/release/TwitchVodStudio.exe dist/
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TwitchVodStudio
+          path: dist/TwitchVodStudio.exe
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/TwitchVodStudio.exe --title "$GITHUB_REF_NAME" --generate-notes

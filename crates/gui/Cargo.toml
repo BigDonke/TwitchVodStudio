@@ -1,0 +1,18 @@
+[package]
+name = "twitch-vod-studio"
+edition.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "TwitchVodStudio"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "links", "system_fonts", "glow", "persistence", "wayland", "x11"] }
+open = "5.4.5"
+rfd = "0.18.0"
+serde = { version = "1.0.229", features = ["derive"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "macros"] }
+tokio-util = "0.7.20"
+tvs-core = { path = "../core" }
