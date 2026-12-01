@@ -20,7 +20,9 @@ jobs:
         id: ffmpeg-cache
         uses: actions/cache@v4
         with:
-          path: vendor/ffmpeg/ffmpeg.exe.zst
+          path: |
+            vendor/ffmpeg/ffmpeg.exe.zst
+            vendor/ffmpeg/ffmpeg-sources.txt
           key: ffmpeg-${{ hashFiles('vendor/ffmpeg/build.sh') }}
 
       - name: Set up MSYS2
@@ -47,17 +49,18 @@ jobs:
           test -f vendor/ffmpeg/ffmpeg.exe.zst || { echo "ffmpeg.exe.zst is missing"; exit 1; }
           cargo build --release -p twitch-vod-studio
           mkdir dist
-          cp target/release/TwitchVodStudio.exe dist/
+          cp target/release/TwitchVodStudio.exe LICENSE THIRD-PARTY-NOTICES.txt vendor/ffmpeg/ffmpeg-sources.txt dist/
+          python tools/licenses.py dist/THIRD-PARTY-LICENSES.txt
           ls -l dist
 
       - uses: actions/upload-artifact@v4
         with:
           name: TwitchVodStudio
-          path: dist/TwitchVodStudio.exe
+          path: dist/
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/TwitchVodStudio.exe --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes

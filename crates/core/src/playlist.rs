@@ -1,5 +1,8 @@
 //! Builds VOD playlist URLs straight from the CDN folder in `seekPreviewsURL`.
 //! This is what makes sub-only VODs work without a token.
+//!
+//! Ported from TwitchNoSub by besuper (https://github.com/besuper/TwitchNoSub, Apache-2.0)
+//! and rewritten in Rust.
 
 use anyhow::{anyhow, bail, Context, Result};
 use chrono::Utc;

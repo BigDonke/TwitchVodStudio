@@ -2,6 +2,7 @@
 name = "tvs-core"
 edition.workspace = true
 version.workspace = true
+license.workspace = true
 
 [lib]
 name = "tvs_core"

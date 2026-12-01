@@ -229,7 +229,18 @@ impl App {
             show_links: false,
             links: String::new(),
         };
-        // Dev hooks for screenshots without input: TVS_OPEN=<link> selects it, TVS_SIDE=overlay|left|right
+        // Dev hooks for screenshots without input: TVS_CHANNEL=<login> lists it, TVS_OPEN=<link> selects it,
+        // TVS_SIDE=overlay|left|right, TVS_OUT=<dir> sets the save folder, TVS_ZOOM=<factor> scales the UI
+        if let Some(z) = std::env::var("TVS_ZOOM").ok().and_then(|z| z.parse().ok()) {
+            cc.egui_ctx.set_zoom_factor(z);
+        }
+        if let Some(dir) = std::env::var_os("TVS_OUT") {
+            app.settings.output_dir = dir.into();
+        }
+        if let Ok(login) = std::env::var("TVS_CHANNEL") {
+            app.input = login.clone();
+            app.load_channel(&cc.egui_ctx, login);
+        }
         if let Ok(side) = std::env::var("TVS_SIDE") {
             app.settings.stitch = true;
             app.settings.side = match side.as_str() {
