@@ -1,6 +1,6 @@
 # TwitchVodStudio
 
-TwitchVodStudio is a Windows app for downloading Twitch VODs and clips along with the chat. You can show the chat next to the stream or over it.
+TwitchVodStudio is a Windows app for downloading Twitch VODs and clips along with the chat.
 
 ![TwitchVodStudio window](docs/app.png)
 
@@ -9,16 +9,16 @@ TwitchVodStudio is a Windows app for downloading Twitch VODs and clips along wit
 - Download VODs, highlights and clips in the quality you pick.
 - Trim a VOD and download only the part you want.
 - Open a channel and queue as many of its videos or clips as you like.
-- Show the chat next to the stream, or over it in a box you can move, resize and make see-through.
+- Show the chat next to the stream or as an overlay you can move, resize and make see-through.
 - Keep the emotes, including the ones from 7TV, BetterTTV and FrankerFaceZ.
 - Hide bots and anyone else you don't want in the chat.
 - Save the chat on its own, as a video or as JSON.
 - Encode on an NVIDIA, Intel or AMD GPU or on the CPU, in H.264, HEVC or AV1. Downloads without the chat aren't re-encoded.
 - Save videos as MP4, MKV or MOV.
 
-| Chat over the stream | Chat next to the stream |
+| Chat as an overlay | Chat next to the stream |
 | --- | --- |
-| ![Chat over the stream](docs/chat-in-picture.jpg) | ![Chat next to the stream](docs/chat-beside.jpg) |
+| ![Chat as an overlay](docs/chat-in-picture.jpg) | ![Chat next to the stream](docs/chat-beside.jpg) |
 
 ## Download
 
